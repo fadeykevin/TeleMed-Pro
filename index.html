@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeleMed Pro - Telemedicina Profesional</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div style="text-align: center;">
+            <div class="loading-logo">🏥</div>
+            <h1 class="loading-title">TeleMed Pro</h1>
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Cargando tu salud digital...</p>
+        </div>
+    </div>
+
+    <!-- App Container (iPhone Simulation) -->
+    <div id="app">
+        <!-- Notch del iPhone -->
+        <div class="phone-notch">
+            <div class="notch-camera"></div>
+            <div class="notch-speaker"></div>
+        </div>
+
+        <!-- Contenido de la App -->
+        <div id="app-content" class="app-content"></div>
+    </div>
+
+    <!-- Scripts EN ORDEN CORRECTO -->
+    <script src="assets/js/utils/mockData.js"></script>
+    <script src="assets/js/components/Toast.js"></script>
+    <script src="assets/js/components/Modal.js"></script>
+    <script src="assets/js/components/Card.js"></script>
+    <script src="assets/js/components/Badge.js"></script>
+    <script src="assets/js/components/ProgressBar.js"></script>
+    <script src="assets/js/components/TabNavigator.js"></script>
+    <script src="assets/js/screens/EmergencyScreen.js"></script>
+    <script src="assets/js/screens/LoginScreen.js"></script>
+    <script src="assets/js/screens/HomeScreen.js"></script>
+    <script src="assets/js/screens/AppointmentsScreen.js"></script>
+    <script src="assets/js/screens/ChatScreen.js"></script>
+    <script src="assets/js/screens/PrescriptionsScreen.js"></script>
+    <script src="assets/js/screens/ProfileScreen.js"></script>
+    <script src="assets/js/utils/VideoCall.js"></script><script src="assets/js/app.js"></script>
+</body>
+</html>

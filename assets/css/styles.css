@@ -1,0 +1,1663 @@
+﻿/* ============================================
+   TELEMED PRO - CSS FINAL COMPLETO
+   ============================================ */
+
+:root {
+    --primary: #667eea;
+    --primary-dark: #5568d3;
+    --secondary: #764ba2;
+    --accent: #48bb78;
+    --success: #10b981;
+    --error: #ef4444;
+    --warning: #f59e0b;
+    --info: #3b82f6;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-tertiary: #f1f5f9;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-tertiary: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ============== MARCO DEL TELÉFONO ============== */
+#app {
+    width: 375px;
+    height: 812px;
+    background: #1a1a1a;
+    border-radius: 50px;
+    padding: 12px;
+    box-shadow: 
+        0 30px 90px rgba(0, 0, 0, 0.5),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.phone-notch {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 30px;
+    background: #000;
+    border-radius: 0 0 20px 20px;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.notch-camera {
+    width: 10px;
+    height: 10px;
+    background: #1a1a2e;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+}
+
+.notch-speaker {
+    width: 60px;
+    height: 6px;
+    background: #1a1a2e;
+    border-radius: 3px;
+}
+
+/* ============== CONTENEDOR DE LA APP ============== */
+.app-content {
+    flex: 1;
+    background: var(--bg-secondary);
+    border-radius: 40px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.screen-content {
+    padding: 60px 20px 110px 20px;
+    animation: fadeInUp 0.4s ease;
+    min-height: 100%;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============== LOADING & SPLASH ============== */
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+    flex-direction: column;
+}
+
+.loading-logo {
+    font-size: 80px;
+    animation: bounce 2s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.loading-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+    margin: 20px 0 10px;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 20px 0;
+}
+
+.loading-text {
+    color: white;
+    opacity: 0.9;
+    font-size: 14px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============== HEADERS ============== */
+.screen-header {
+    margin-bottom: 25px;
+}
+
+.screen-header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+/* ============== CARDS ============== */
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid rgba(102, 126, 234, 0.1);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(102, 126, 234, 0.2);
+}
+
+.card:hover::before {
+    transform: scaleY(1);
+}
+
+/* ============== BOTONES ============== */
+.btn-primary, .btn-secondary, .btn-icon {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.btn-primary:hover::before {
+    opacity: 1;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    padding: 14px;
+    border-radius: 16px;
+    font-weight: 700;
+    width: 100%;
+}
+
+.btn-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-icon:hover {
+    transform: scale(1.1);
+}
+
+/* ============== BADGES ============== */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-success {
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+    color: #166534;
+}
+
+.badge-warning {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: #92400e;
+}
+
+.badge-error {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #991b1b;
+}
+
+.badge-info {
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    color: #1e40af;
+}
+
+/* ============================================
+   TAB NAVIGATOR - VERSIÓN FINAL PERFECTA
+   5 BOTONES, FIJOS ABAJO, DENTRO DEL TELÉFONO
+   ============================================ */
+
+.tab-navigator {
+    position: sticky;
+    bottom: 0;
+    margin: 20px 15px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(30px);
+    border-radius: 28px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 6px;
+    z-index: 1000;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.12),
+        0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(102, 126, 234, 0.1);
+    gap: 4px;
+}
+
+.tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 9px 10px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    flex: 1;
+    color: #94a3b8;
+    border-radius: 18px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 0;
+    max-width: 65px;
+    position: relative;
+}
+
+.tab-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    border-radius: 18px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.tab-item:hover::before {
+    opacity: 1;
+}
+
+.tab-item:hover {
+    color: #667eea;
+}
+
+.tab-item.active {
+    color: white;
+}
+
+.tab-item.active::before {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    opacity: 1;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.tab-icon {
+    font-size: 22px;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.tab-item.active .tab-icon {
+    transform: scale(1.12);
+}
+
+.tab-label {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    position: relative;
+    z-index: 1;
+    white-space: nowrap;
+}
+
+.tab-item:active {
+    transform: scale(0.96);
+}
+
+/* ============== FORMS ============== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid var(--bg-tertiary);
+    border-radius: 16px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: var(--bg-secondary);
+    font-family: inherit;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+/* ============== PROGRESS ============== */
+.progress-bar {
+    background: var(--bg-tertiary);
+    border-radius: 10px;
+    height: 10px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+/* ============== SCROLLBAR ============== */
+.app-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.app-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.app-content::-webkit-scrollbar-thumb {
+    background: rgba(102, 126, 234, 0.3);
+    border-radius: 10px;
+}
+
+/* ============== UTILITIES ============== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ============== RESPONSIVE ============== */
+@media (max-width: 420px) {
+    body { padding: 0; }
+    #app {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        padding: 0;
+    }
+    .app-content { border-radius: 0; }
+    .tab-navigator {
+    position: sticky;
+    bottom: 0;
+    margin: 20px 15px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(30px);
+    border-radius: 28px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 6px;
+    z-index: 1000;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.12),
+        0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(102, 126, 234, 0.1);
+    gap: 4px;
+}
+}
+
+/* ELIMINAR ESPACIO EN BLANCO DEBAJO DE LOS BOTONES */
+.screen-content {
+    padding: 60px 20px 20px 20px !important;
+    min-height: auto !important;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#app {
+    max-height: 812px;
+    overflow: hidden;
+}
+
+.app-content {
+    max-height: 100%;
+}
+
+/* ============== BOTONES DE NAVEGACIÓN ANDROID ============== */
+.android-nav-buttons {
+    position: relative;
+    margin: 0;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 60px;
+    z-index: 999;
+}
+
+.android-nav-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 8px 20px;
+    transition: all 0.3s ease;
+    opacity: 0.8;
+}
+
+.android-nav-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.android-nav-btn:active {
+    transform: scale(0.95);
+}
+
+/* Iconos personalizados para los botones */
+.nav-back::before {
+    content: '◁';
+    font-size: 28px;
+}
+
+.nav-home::before {
+    content: '○';
+    font-size: 32px;
+}
+
+.nav-recent::before {
+    content: '▢';
+    font-size: 26px;
+}
+
+/* Ajustar el tab navigator para que no se superponga */
+.tab-navigator {
+    margin: 20px 15px 0 15px;
+}
+
+/* Ajustar el contenido para dar espacio */
+.screen-content {
+    padding: 60px 20px 130px 20px !important;
+}
+
+/* BOTONES ANDROID QUE BAJAN CON EL SCROLL */
+.android-nav-buttons {
+    position: relative !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 60px;
+    z-index: 999;
+}
+
+.tab-navigator {
+    position: relative !important;
+    bottom: auto !important;
+    margin: 20px 15px 0 15px !important;
+}
+
+/* Ajustar padding del contenido */
+.screen-content {
+    padding: 60px 20px 20px 20px !important;
+}
+
+/* BOTONES ANDROID STICKY (SIEMPRE VISIBLES) */
+.android-nav-buttons {
+    position: sticky !important;
+    bottom: 0 !important;
+    left: 0;
+    right: 0;
+    margin: 0 !important;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 60px;
+    z-index: 999;
+}
+
+.tab-navigator {
+    position: sticky !important;
+    bottom: 50px !important;
+    margin: 20px 15px !important;
+}
+
+/* Ajustar contenido */
+.screen-content {
+    padding: 60px 20px 20px 20px !important;
+    min-height: calc(100% - 50px);
+}
+
+.app-content {
+    display: flex;
+    flex-direction: column;
+}
+
+/* AJUSTAR POSICIONAMIENTO DE BOTONES ANDROID */
+.android-nav-buttons {
+    position: sticky !important;
+    bottom: 0 !important;
+    left: 0;
+    right: 0;
+    margin: 0 !important;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 80px !important;
+    z-index: 999;
+}
+
+.android-nav-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 8px 15px;
+    transition: all 0.3s ease;
+    opacity: 0.8;
+    flex: 0 0 auto;
+}
+
+.android-nav-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.android-nav-btn:active {
+    transform: scale(0.95);
+}
+
+/* Iconos personalizados para los botones */
+.nav-back::before {
+    content: '◁';
+    font-size: 26px;
+}
+
+.nav-home::before {
+    content: '○';
+    font-size: 28px;
+}
+
+.nav-recent::before {
+    content: '▢';
+    font-size: 24px;
+}
+
+/* ============================================
+   BOTONES ANDROID - DISEÑO CORREGIDO
+   ============================================ */
+
+.android-nav-buttons {
+    position: sticky !important;
+    bottom: 0 !important;
+    left: 0;
+    right: 0;
+    margin: 0 !important;
+    height: 55px;
+    background: #000000;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 0;
+    z-index: 999;
+    border-radius: 0 0 38px 38px;
+}
+
+.android-nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    padding: 12px 25px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.android-nav-btn:hover {
+    color: rgba(255, 255, 255, 1);
+    transform: scale(1.2);
+}
+
+.android-nav-btn:active {
+    transform: scale(0.9);
+}
+
+/* Iconos mejorados */
+.nav-back::before {
+    content: '◁';
+}
+
+.nav-home::before {
+    content: '●';
+    font-size: 32px;
+}
+
+.nav-recent::before {
+    content: '▢';
+}
+
+/* Ajustar tab navigator */
+.tab-navigator {
+    position: sticky !important;
+    bottom: 55px !important;
+    margin: 20px 15px 10px 15px !important;
+}
+
+
+/* ============================================
+   BOTONES ANDROID - SIN ESPACIOS LATERALES
+   ============================================ */
+
+.android-nav-buttons {
+    position: sticky !important;
+    bottom: 0 !important;
+    left: 0;
+    right: 0;
+    margin: 0 !important;
+    height: 55px;
+    background: #000000;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 50px !important;
+    z-index: 999;
+    border-radius: 0 0 38px 38px;
+    width: 100%;
+}
+
+.android-nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    padding: 12px 30px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex: 1;
+    max-width: 100px;
+}
+
+.android-nav-btn:hover {
+    color: rgba(255, 255, 255, 1);
+    transform: scale(1.15);
+}
+
+.android-nav-btn:active {
+    transform: scale(0.9);
+}
+
+/* Iconos */
+.nav-back::before {
+    content: '◁';
+}
+
+.nav-home::before {
+    content: '●';
+    font-size: 32px;
+}
+
+.nav-recent::before {
+    content: '▢';
+}
+
+
+/* ============================================
+   BOTONES ANDROID - OCUPAR TODO EL ANCHO
+   ============================================ */
+
+.android-nav-buttons {
+    position: sticky !important;
+    bottom: 0 !important;
+    left: 0;
+    right: 0;
+    margin: 0 !important;
+    height: 55px;
+    background: #000000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 70px !important;
+    z-index: 999;
+    border-radius: 0 0 38px 38px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.android-nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    flex: 0 0 auto;
+    min-width: 60px;
+}
+
+.android-nav-btn:hover {
+    color: rgba(255, 255, 255, 1);
+    transform: scale(1.2);
+}
+
+.android-nav-btn:active {
+    transform: scale(0.9);
+}
+
+/* Iconos más grandes */
+.nav-back::before {
+    content: '◁';
+    font-size: 30px;
+}
+
+.nav-home::before {
+    content: '●';
+    font-size: 36px;
+}
+
+.nav-recent::before {
+    content: '▢';
+    font-size: 30px;
+}
+
+
+/* ============================================
+   BOTONES ANDROID - VERSIÓN FINAL SIN ESPACIOS
+   ============================================ */
+
+.android-nav-buttons {
+    position: sticky !important;
+    bottom: 0 !important;
+    left: 0;
+    right: 0;
+    margin: 0 !important;
+    height: 60px;
+    background: #000000;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 0 40px !important;
+    z-index: 999;
+    border-radius: 0 0 38px 38px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.android-nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    padding: 10px 25px;
+    margin: 0;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    flex: 1;
+}
+
+.android-nav-btn:hover {
+    color: rgba(255, 255, 255, 1);
+    transform: scale(1.2);
+}
+
+.android-nav-btn:active {
+    transform: scale(0.9);
+}
+
+/* Iconos grandes */
+.nav-back::before {
+    content: '◁';
+    font-size: 36px;
+}
+
+.nav-home::before {
+    content: '●';
+    font-size: 42px;
+}
+
+.nav-recent::before {
+    content: '▢';
+    font-size: 36px;
+}
+
+
+/* ============================================
+   BOTONES ANDROID - DISEÑO PROFESIONAL FINAL
+   ============================================ */
+
+.android-nav-buttons {
+    position: sticky !important;
+    bottom: 0 !important;
+    left: 0;
+    right: 0;
+    margin: 0 !important;
+    height: 65px;
+    background: #000000;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    padding: 0 !important;
+    z-index: 999;
+    border-radius: 0 0 38px 38px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.android-nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px;
+    height: 100%;
+    width: 100%;
+}
+
+.android-nav-btn:hover {
+    color: rgba(255, 255, 255, 1);
+    transform: scale(1.15);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.android-nav-btn:active {
+    transform: scale(0.95);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Iconos grandes y profesionales */
+.nav-back::before {
+    content: '◁';
+    font-size: 44px;
+}
+
+.nav-home::before {
+    content: '●';
+    font-size: 50px;
+}
+
+.nav-recent::before {
+    content: '▢';
+    font-size: 44px;
+}
+
+
+/* ============================================
+   BOTONES ANDROID - 100% ANCHO, CERO ESPACIOS
+   ============================================ */
+
+.android-nav-buttons {
+    position: sticky !important;
+    bottom: 0 !important;
+    left: -12px !important;
+    right: -12px !important;
+    margin: 0 !important;
+    height: 70px;
+    background: #000000;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    padding: 0 !important;
+    z-index: 999;
+    border-radius: 0 0 38px 38px;
+    width: calc(100% + 24px);
+    box-sizing: border-box;
+}
+
+.android-nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    height: 100%;
+    width: 100%;
+}
+
+.android-nav-btn:hover {
+    color: rgba(255, 255, 255, 1);
+    transform: scale(1.15);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.android-nav-btn:active {
+    transform: scale(0.95);
+}
+
+/* Iconos grandes */
+.nav-back::before {
+    content: '◁';
+    font-size: 48px;
+}
+
+.nav-home::before {
+    content: '●';
+    font-size: 56px;
+}
+
+.nav-recent::before {
+    content: '▢';
+    font-size: 48px;
+}
+
+
+/* ============================================
+   BOTONES ANDROID - AJUSTE FINAL COMPLETO
+   ============================================ */
+
+.android-nav-buttons {
+    position: sticky !important;
+    bottom: -12px !important;
+    left: -12px !important;
+    right: -12px !important;
+    margin: 0 !important;
+    height: 82px;
+    background: #000000;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    padding: 0 !important;
+    z-index: 999;
+    border-radius: 0 0 50px 50px;
+    width: calc(100% + 24px);
+    box-sizing: border-box;
+}
+
+.android-nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    height: 100%;
+    width: 100%;
+}
+
+.android-nav-btn:hover {
+    color: rgba(255, 255, 255, 1);
+    transform: scale(1.15);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.android-nav-btn:active {
+    transform: scale(0.95);
+}
+
+/* Iconos grandes */
+.nav-back::before {
+    content: '◁';
+    font-size: 48px;
+}
+
+.nav-home::before {
+    content: '●';
+    font-size: 56px;
+}
+
+.nav-recent::before {
+    content: '▢';
+    font-size: 48px;
+}
+
+
+/* ============================================
+   BOTONES ANDROID - TAMAÑO PROFESIONAL FINAL
+   ============================================ */
+
+.android-nav-buttons {
+    position: sticky !important;
+    bottom: -12px !important;
+    left: -12px !important;
+    right: -12px !important;
+    margin: 0 !important;
+    height: 50px;
+    background: #000000;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    padding: 0 !important;
+    z-index: 999;
+    border-radius: 0 0 50px 50px;
+    width: calc(100% + 24px);
+    box-sizing: border-box;
+}
+
+.android-nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.75);
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    height: 100%;
+    width: 100%;
+}
+
+.android-nav-btn:hover {
+    color: rgba(255, 255, 255, 0.95);
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.android-nav-btn:active {
+    transform: scale(0.92);
+}
+
+/* Iconos tamaño profesional */
+.nav-back::before {
+    content: '◁';
+    font-size: 24px;
+}
+
+.nav-home::before {
+    content: '●';
+    font-size: 28px;
+}
+
+.nav-recent::before {
+    content: '▢';
+    font-size: 24px;
+}
+
+
+/* ============================================
+   BOTONES ANDROID - RESULTADO DEFINITIVO
+   ============================================ */
+
+.android-nav-buttons {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 !important;
+    height: 50px;
+    background: #000000;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    padding: 0 !important;
+    z-index: 999;
+    border-radius: 0 0 38px 38px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.android-nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    height: 100%;
+    width: 100%;
+}
+
+.android-nav-btn:hover {
+    color: rgba(255, 255, 255, 1);
+    transform: scale(1.12);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.android-nav-btn:active {
+    transform: scale(0.94);
+}
+
+/* Iconos profesionales */
+.nav-back::before {
+    content: '◁';
+    font-size: 24px;
+}
+
+.nav-home::before {
+    content: '●';
+    font-size: 28px;
+}
+
+.nav-recent::before {
+    content: '▢';
+    font-size: 24px;
+}
+
+/* Ajustar tab navigator para que quede arriba */
+.tab-navigator {
+    position: sticky !important;
+    bottom: 50px !important;
+    margin: 20px 15px 10px 15px !important;
+}
+
+/* Ajustar contenido para que no quede oculto */
+.screen-content {
+    padding: 60px 20px 130px 20px !important;
+}
+
+
+/* ============================================
+   BOTONES ANDROID - FUNCIONALIDAD RESTAURADA
+   ============================================ */
+
+.android-nav-buttons {
+    position: sticky !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 !important;
+    height: 50px;
+    background: #000000;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    padding: 0 !important;
+    z-index: 999;
+    border-radius: 0 0 38px 38px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.android-nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    height: 100%;
+    width: 100%;
+}
+
+.android-nav-btn:hover {
+    color: rgba(255, 255, 255, 1);
+    transform: scale(1.12);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.android-nav-btn:active {
+    transform: scale(0.94);
+}
+
+/* Iconos profesionales */
+.nav-back::before {
+    content: '◁';
+    font-size: 24px;
+}
+
+.nav-home::before {
+    content: '●';
+    font-size: 28px;
+}
+
+.nav-recent::before {
+    content: '▢';
+    font-size: 24px;
+}
+
+/* Tab navigator arriba de los botones Android */
+.tab-navigator {
+    position: sticky !important;
+    bottom: 50px !important;
+    margin: 20px 15px 10px 15px !important;
+}
+
+/* Contenido con espacio para ambos navegadores */
+.screen-content {
+    padding: 60px 20px 20px 20px !important;
+}
+
+
+/* ============================================
+   TELÉFONO MÁS GRANDE Y CENTRADO
+   ============================================ */
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+}
+
+#app {
+    width: 420px !important;
+    height: 880px !important;
+    background: #1a1a1a;
+    border-radius: 50px;
+    padding: 12px;
+    box-shadow: 
+        0 30px 90px rgba(0, 0, 0, 0.5),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.phone-notch {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 32px;
+    background: #000;
+    border-radius: 0 0 22px 22px;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+}
+
+/* Ajustar botones Android para el nuevo tamaño */
+.android-nav-buttons {
+    position: sticky !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 !important;
+    height: 55px;
+    background: #000000;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    padding: 0 !important;
+    z-index: 999;
+    border-radius: 0 0 38px 38px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.android-nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    height: 100%;
+    width: 100%;
+}
+
+.nav-back::before {
+    content: '◁';
+    font-size: 26px;
+}
+
+.nav-home::before {
+    content: '●';
+    font-size: 30px;
+}
+
+.nav-recent::before {
+    content: '▢';
+    font-size: 26px;
+}
+
+/* Tab navigator ajustado */
+.tab-navigator {
+    position: sticky !important;
+    bottom: 55px !important;
+    margin: 20px 15px 10px 15px !important;
+}
+
+
+/* ============================================
+   BOTONES ANDROID - SIN ESPACIOS LATERALES FINAL
+   ============================================ */
+
+.android-nav-buttons {
+    position: sticky !important;
+    bottom: -12px !important;
+    left: -12px !important;
+    right: -12px !important;
+    margin: 0 !important;
+    height: 67px;
+    background: #000000;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    padding: 0 !important;
+    z-index: 999;
+    border-radius: 0 0 50px 50px;
+    width: calc(100% + 24px);
+    box-sizing: border-box;
+}
+
+.android-nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    height: 100%;
+    width: 100%;
+}
+
+.android-nav-btn:hover {
+    color: rgba(255, 255, 255, 1);
+    transform: scale(1.12);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.android-nav-btn:active {
+    transform: scale(0.94);
+}
+
+/* Iconos */
+.nav-back::before {
+    content: '◁';
+    font-size: 26px;
+}
+
+.nav-home::before {
+    content: '●';
+    font-size: 30px;
+}
+
+.nav-recent::before {
+    content: '▢';
+    font-size: 26px;
+}
+
+/* Tab navigator ajustado */
+.tab-navigator {
+    position: sticky !important;
+    bottom: 67px !important;
+    margin: 20px 15px 10px 15px !important;
+}
+
+
+/* ============================================
+   CENTRAR TELÉFONO PERFECTAMENTE EN PANTALLA
+   ============================================ */
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 0;
+}
+
+#app {
+    width: 420px !important;
+    height: 880px !important;
+    background: #1a1a1a;
+    border-radius: 50px;
+    padding: 12px;
+    box-shadow: 
+        0 30px 90px rgba(0, 0, 0, 0.5),
+        0 10px 40px rgba(0, 0, 0, 0.3),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin: auto;
+}
+
+
+/* ============================================
+   BOTONES ANDROID - CENTRADO PERFECTO
+   ============================================ */
+
+.android-nav-buttons {
+    position: sticky !important;
+    bottom: -12px !important;
+    left: -12px !important;
+    right: -12px !important;
+    margin: 0 !important;
+    height: 67px;
+    background: #000000;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    padding: 8px 0 !important;
+    z-index: 999;
+    border-radius: 0 0 50px 50px;
+    width: calc(100% + 24px);
+    box-sizing: border-box;
+}
+
+.android-nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    height: 100%;
+    width: 100%;
+}
+
+.android-nav-btn:hover {
+    color: rgba(255, 255, 255, 1);
+    transform: scale(1.12);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.android-nav-btn:active {
+    transform: scale(0.94);
+}
+
+/* Iconos centrados */
+.nav-back::before {
+    content: '◁';
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-home::before {
+    content: '●';
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-recent::before {
+    content: '▢';
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
